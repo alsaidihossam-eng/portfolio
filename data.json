@@ -1,0 +1,23 @@
+{
+  "projects": [
+    {
+      "id": "01-al-ain-palace",
+      "title": "01-al-ain-palace",
+      "subtitle": "",
+      "description": "",
+      "year": "",
+      "isNew": false,
+      "images": []
+    },
+    {
+      "id": "02-aquavela",
+      "title": "02-aquavela",
+      "subtitle": "",
+      "description": "",
+      "year": "",
+      "isNew": false,
+      "images": []
+    }
+  ],
+  "daily": []
+}
