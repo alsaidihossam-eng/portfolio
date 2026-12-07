@@ -1,0 +1,99 @@
+name: Build Portfolio Index
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'projects/**'
+      - 'daily/**'
+      - '.github/workflows/build-index.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate data.json from folders
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+
+            const imgExt = /\.(jpg|jpeg|png|webp|gif)$/i;
+
+            // 1. Scan projects/
+            const projects = [];
+            if (fs.existsSync("projects")) {
+              const dirs = fs.readdirSync("projects", { withFileTypes: true })
+                .filter(d => d.isDirectory())
+                .map(d => d.name)
+                .sort();
+
+              for (const dir of dirs) {
+                const dirPath = path.join("projects", dir);
+                let meta = { title: dir, subtitle: "", description: "", year: "", isNew: false, quotes: {} };
+                const infoPath = path.join(dirPath, "info.json");
+                if (fs.existsSync(infoPath)) {
+                  try { meta = { ...meta, ...JSON.parse(fs.readFileSync(infoPath, "utf8")) }; } catch (e) {}
+                }
+                const images = fs.readdirSync(dirPath)
+                  .filter(f => imgExt.test(f))
+                  .sort()
+                  .map(f => ({
+                    src: `projects/${dir}/${f}`,
+                    quote: (meta.quotes && meta.quotes[f]) ? meta.quotes[f] : ""
+                  }));
+
+                projects.push({
+                  id: dir,
+                  title: meta.title || dir,
+                  subtitle: meta.subtitle || "",
+                  description: meta.description || "",
+                  year: meta.year || "",
+                  isNew: Boolean(meta.isNew),
+                  images
+                });
+              }
+            }
+
+            // 2. Scan daily/
+            const daily = [];
+            if (fs.existsSync("daily")) {
+              const dates = fs.readdirSync("daily", { withFileTypes: true })
+                .filter(d => d.isDirectory())
+                .map(d => d.name)
+                .sort()
+                .reverse();
+
+              for (const date of dates) {
+                const dirPath = path.join("daily", date);
+                const quotePath = path.join(dirPath, "quote.txt");
+                const quote = fs.existsSync(quotePath) ? fs.readFileSync(quotePath, "utf8").trim() : "";
+                const imgs = fs.readdirSync(dirPath).filter(f => imgExt.test(f)).sort();
+
+                for (const f of imgs) {
+                  daily.push({
+                    date,
+                    src: `daily/${date}/${f}`,
+                    quote
+                  });
+                }
+              }
+            }
+
+            fs.writeFileSync("data.json", JSON.stringify({ projects, daily }, null, 2));
+          '
+
+      - name: Commit data.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          git diff --staged --quiet || git commit -m "Auto-update data.json"
+          git push
