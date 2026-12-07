@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hossam Al Saidy — Architecture &amp; Computational Design</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: #FFFFFF;
+      color: #111111;
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 13px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection { background: #111111; color: #FFFFFF; }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 310px;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 40px 28px 48px 40px;
+      background: #FFFFFF;
+      z-index: 20;
+      scrollbar-width: none;
+    }
+    .sidebar::-webkit-scrollbar { display: none; }
+
+    .bio-name {
+      font-weight: 700;
+      color: #000000;
+      cursor: pointer;
+    }
+    .bio-name:hover { opacity: 0.65; }
+    .bio-p { margin-bottom: 14px; color: #222222; font-size: 12.5px; }
+
+    .social-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      margin: 22px 0 28px 0;
+      font-size: 12.5px;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+      font-size: 12.5px;
+      color: #111111;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.15s ease, color 0.15s ease;
+    }
+    .nav-btn:hover { opacity: 0.55; }
+    .nav-btn.active { color: #E0533C; font-weight: 600; }
+
+    .projects-label {
+      font-size: 12.5px;
+      color: #333333;
+      margin-bottom: 12px;
+    }
+
+    .project-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .new-tag {
+      color: #E0533C;
+      font-style: italic;
+      font-size: 11px;
+      margin-left: 4px;
+      font-weight: 400;
+    }
+
+    /* Main Content */
+    .main-stage {
+      margin-left: 310px;
+      padding: 40px 56px 96px 32px;
+      min-height: 100vh;
+    }
+
+    /* Stream & Figures */
+    .stream {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .figure-item {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 100%;
+    }
+
+    .figure-item img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 78vh;
+      cursor: zoom-in;
+      transition: opacity 0.18s ease;
+    }
+    .figure-item img:hover { opacity: 0.94; }
+
+    .figure-quote {
+      margin-top: 10px;
+      text-align: center;
+      color: #888888;
+      font-size: 11.5px;
+      line-height: 1.5;
+      max-width: 540px;
+    }
+
+    /* Dedicated Project Header */
+    .project-header {
+      max-width: 560px;
+      margin: 0 0 40px 48px;
+      text-align: left;
+    }
+    .project-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #000000;
+    }
+    .project-subtitle {
+      font-size: 13px;
+      font-weight: 500;
+      color: #222222;
+      margin-top: 2px;
+    }
+    .project-desc {
+      font-size: 12px;
+      color: #A0A0A0;
+      line-height: 1.6;
+      margin-top: 6px;
+    }
+    .project-year {
+      font-size: 12px;
+      color: #A0A0A0;
+      margin-top: 16px;
+    }
+
+    /* Daily Archive & Streak Matrix */
+    .daily-header {
+      max-width: 720px;
+      margin: 0 auto 40px auto;
+    }
+    .streak-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: #555555;
+    }
+    .streak-title { font-weight: 600; color: #111111; }
+    .streak-scroll { overflow-x: auto; padding-bottom: 6px; }
+    .streak-grid {
+      display: grid;
+      grid-template-rows: repeat(7, 10px);
+      grid-auto-flow: column;
+      grid-auto-columns: 10px;
+      gap: 3px;
+      width: max-content;
+    }
+    .streak-cell {
+      width: 10px;
+      height: 10px;
+      background: #EFEFEF;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+    .streak-cell.active { background: #111111; }
+    .streak-cell.selected { outline: 1.5px solid #E0533C; outline-offset: 1px; }
+
+    .empty-state {
+      text-align: center;
+      color: #888888;
+      font-size: 12.5px;
+      padding: 64px 16px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.96);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 40px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-close {
+      position: fixed;
+      top: 26px;
+      right: 34px;
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 20px;
+      color: #111111;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .lightbox-close:hover { opacity: 0.5; }
+    .lightbox img {
+      max-width: 88vw;
+      max-height: 80vh;
+      width: auto;
+      height: auto;
+      animation: zoomIn 0.18s ease-out;
+    }
+    .lightbox-quote {
+      margin-top: 14px;
+      color: #888888;
+      font-size: 12px;
+      text-align: center;
+      max-width: 560px;
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(0.95); opacity: 0.7; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 860px) {
+      .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        padding: 28px 24px 20px 24px;
+      }
+      .main-stage {
+        margin-left: 0;
+        padding: 20px 20px 64px 20px;
+      }
+      .project-header {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <aside class="sidebar">
+    <p class="bio-p">
+      <span class="bio-name" onclick="showOverview()">Hossam Al Saidy</span> is an architect, researcher, and computational designer working across Milan and Amman.
+    </p>
+    <p class="bio-p">
+      Focused on built heritage conservation, parametric structures, and algorithmic workflows across architectural practice and academic research.
+    </p>
+
+    <div class="social-stack">
+      <a class="nav-btn" href="https://instagram.com/grasshopper3d_ar" target="_blank" rel="noopener">// instagram</a>
+      <a class="nav-btn" href="https://www.behance.net/hossamalsaidi" target="_blank" rel="noopener">// behance</a>
+      <button class="nav-btn" id="btn-daily" onclick="showDaily()">// daily archive</button>
+      <button class="nav-btn" id="btn-overview" onclick="showOverview()" style="display:none;">// overview</button>
+    </div>
+
+    <div class="projects-label">Projects:</div>
+    <ul class="project-list" id="project-nav"></ul>
+  </aside>
+
+  <main class="main-stage" id="main-stage"></main>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close" onclick="closeLightbox(event)" aria-label="Close">✕</button>
+    <img id="lightbox-img" src="" alt="" />
+    <p class="lightbox-quote" id="lightbox-quote"></p>
+  </div>
+
+  <script>
+    let portfolioData = { projects: [], daily: [] };
+    let selectedDate = null;
+
+    async function init() {
+      try {
+        const res = await fetch('data.json?t=' + Date.now());
+        if (res.ok) {
+          portfolioData = await res.json();
+        }
+      } catch (e) {
+        console.warn('data.json not generated yet.');
+      }
+      renderSidebar();
+      showOverview();
+    }
+
+    function renderSidebar() {
+      const nav = document.getElementById('project-nav');
+      nav.innerHTML = '';
+      portfolioData.projects.forEach(proj => {
+        const li = document.createElement('li');
+        const btn = document.createElement('button');
+        btn.className = 'nav-btn';
+        btn.id = 'nav-' + proj.id;
+        btn.innerHTML = `// ${escapeHtml(proj.title)}${proj.isNew ? '<span class="new-tag">new!</span>' : ''}`;
+        btn.onclick = () => showProject(proj.id);
+        li.appendChild(btn);
+        nav.appendChild(li);
+      });
+    }
+
+    function setActiveNav(activeId) {
+      document.querySelectorAll('.sidebar .nav-btn').forEach(b => b.classList.remove('active'));
+      if (activeId) {
+        const el = document.getElementById(activeId);
+        if (el) el.classList.add('active');
+      }
+      document.getElementById('btn-overview').style.display = (activeId === 'overview') ? 'none' : 'inline-block';
+    }
+
+    function showOverview() {
+      setActiveNav('overview');
+      const stage = document.getElementById('main-stage');
+      const allImages = [];
+      portfolioData.projects.forEach(p => {
+        (p.images || []).forEach(img => allImages.push(img));
+      });
+
+      if (!allImages.length) {
+        stage.innerHTML = `<div class="empty-state">// upload images into projects/ folders and push to GitHub to populate your portfolio</div>`;
+        return;
+      }
+
+      stage.innerHTML = `<div class="stream">${allImages.map(renderFigure).join('')}</div>`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showProject(projectId) {
+      const proj = portfolioData.projects.find(p => p.id === projectId);
+      if (!proj) return;
+      setActiveNav('nav-' + proj.id);
+
+      const stage = document.getElementById('main-stage');
+      const imagesHtml = (proj.images && proj.images.length)
+        ? `<div class="stream">${proj.images.map(renderFigure).join('')}</div>`
+        : `<div class="empty-state">// no images in projects/${escapeHtml(proj.id)} yet</div>`;
+
+      stage.innerHTML = `
+        <header class="project-header">
+          <div class="project-title">// ${escapeHtml(proj.title)}</div>
+          ${proj.subtitle ? `<div class="project-subtitle">${escapeHtml(proj.subtitle)}</div>` : ''}
+          ${proj.description ? `<div class="project-desc">${escapeHtml(proj.description)}</div>` : ''}
+          ${proj.year ? `<div class="project-year">${escapeHtml(proj.year)}</div>` : ''}
+        </header>
+        ${imagesHtml}
+      `;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showDaily() {
+      setActiveNav('btn-daily');
+      selectedDate = null;
+      renderDailyView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderDailyView() {
+      const stage = document.getElementById('main-stage');
+      const dailyItems = portfolioData.daily || [];
+      const activeDates = new Set(dailyItems.map(d => d.date));
+
+      // Compute streak
+      const today = new Date();
+      let currentStreak = 0;
+      for (let i = 0; i < 365; i++) {
+        const d = new Date(today);
+        d.setDate(today.getDate() - i);
+        const iso = d.toISOString().slice(0, 10);
+        if (activeDates.has(iso)) currentStreak++;
+        else if (i > 0) break;
+      }
+
+      // Build 364-day grid (52 weeks)
+      const cells = [];
+      for (let i = 363; i >= 0; i--) {
+        const d = new Date(today);
+        d.setDate(today.getDate() - i);
+        const iso = d.toISOString().slice(0, 10);
+        const hasEntry = activeDates.has(iso);
+        const isSel = selectedDate === iso;
+        cells.push(`<button class="streak-cell ${hasEntry ? 'active' : ''} ${isSel ? 'selected' : ''}" title="${iso}" onclick="toggleDateFilter('${iso}')"></button>`);
+      }
+
+      const filtered = selectedDate ? dailyItems.filter(d => d.date === selectedDate) : dailyItems;
+      const streamHtml = filtered.length
+        ? `<div class="stream">${filtered.map(renderFigure).join('')}</div>`
+        : `<div class="empty-state">// no entries logged${selectedDate ? ' on ' + selectedDate : ' yet — add a daily/YYYY-MM-DD folder'}</div>`;
+
+      stage.innerHTML = `
+        <section class="daily-header">
+          <div class="streak-meta">
+            <span class="streak-title">// daily visual archive</span>
+            <span>${activeDates.size} days logged · ${currentStreak} day streak${selectedDate ? ` · <button class="nav-btn" onclick="toggleDateFilter(null)">clear (${selectedDate})</button>` : ''}</span>
+          </div>
+          <div class="streak-scroll">
+            <div class="streak-grid">${cells.join('')}</div>
+          </div>
+        </section>
+        ${streamHtml}
+      `;
+    }
+
+    function toggleDateFilter(dateStr) {
+      selectedDate = (selectedDate === dateStr) ? null : dateStr;
+      renderDailyView();
+    }
+
+    function renderFigure(item) {
+      const safeSrc = escapeHtml(item.src);
+      const safeQuote = escapeHtml(item.quote || '');
+      return `
+        <figure class="figure-item">
+          <img src="${safeSrc}" alt="${safeQuote}" loading="lazy" onclick="openLightbox('${safeSrc}', '${safeQuote.replace(/'/g, "\\'")}')" />
+          ${item.quote ? `<figcaption class="figure-quote">${safeQuote}</figcaption>` : ''}
+        </figure>
+      `;
+    }
+
+    function openLightbox(src, quote) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-quote').textContent = quote || '';
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function closeLightbox(e) {
+      if (e.target.id === 'lightbox' || e.target.classList.contains('lightbox-close')) {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('open');
+    });
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+    }
+
+    init();
+  </script>
+</body>
+</html>
