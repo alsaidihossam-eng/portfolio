@@ -1,0 +1,7 @@
+{
+  "title": "Retro Snake",
+  "subtitle": "p5.js & Firebase Leaderboard",
+  "description": "Built from scratch in JavaScript and p5.js with custom pixel-art assets, animations, and a global leaderboard.",
+  "year": "2026",
+  "isFun": true
+}

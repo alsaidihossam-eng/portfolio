@@ -6,6 +6,7 @@ on:
     paths:
       - 'projects/**'
       - 'daily/**'
+      - 'sketches/**'
       - '.github/workflows/build-index.yml'
   workflow_dispatch:
 
@@ -24,7 +25,6 @@ jobs:
           node -e '
             const fs = require("fs");
             const path = require("path");
-
             const imgExt = /\.(jpg|jpeg|png|webp|gif)$/i;
 
             // 1. Scan projects/
@@ -87,7 +87,33 @@ jobs:
               }
             }
 
-            fs.writeFileSync("data.json", JSON.stringify({ projects, daily }, null, 2));
+            // 3. Scan sketches/
+            const sketches = [];
+            if (fs.existsSync("sketches")) {
+              const dirs = fs.readdirSync("sketches", { withFileTypes: true })
+                .filter(d => d.isDirectory())
+                .map(d => d.name)
+                .sort();
+
+              for (const dir of dirs) {
+                const dirPath = path.join("sketches", dir);
+                let meta = { title: dir, subtitle: "", description: "", year: "", url: "" };
+                const infoPath = path.join(dirPath, "info.json");
+                if (fs.existsSync(infoPath)) {
+                  try { meta = { ...meta, ...JSON.parse(fs.readFileSync(infoPath, "utf8")) }; } catch (e) {}
+                }
+                sketches.push({
+                  id: dir,
+                  title: meta.title || dir,
+                  subtitle: meta.subtitle || "",
+                  description: meta.description || "",
+                  year: meta.year || "",
+                  url: meta.url || `sketches/${dir}/index.html`
+                });
+              }
+            }
+
+            fs.writeFileSync("data.json", JSON.stringify({ projects, daily, sketches }, null, 2));
           '
 
       - name: Commit data.json

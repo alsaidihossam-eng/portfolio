@@ -21,15 +21,24 @@
 
     ::selection { background: #111111; color: #FFFFFF; }
 
-    /* Sidebar */
+    /* Centered Tight Two-Column Shell */
+    .page-shell {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 40px 28px 96px 28px;
+      display: flex;
+      align-items: flex-start;
+      gap: 44px;
+    }
+
+    /* Sticky Left Sidebar */
     .sidebar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 310px;
-      height: 100vh;
+      position: sticky;
+      top: 40px;
+      width: 265px;
+      flex-shrink: 0;
+      max-height: calc(100vh - 80px);
       overflow-y: auto;
-      padding: 40px 28px 48px 40px;
       background: #FFFFFF;
       z-index: 20;
       scrollbar-width: none;
@@ -49,7 +58,7 @@
       flex-direction: column;
       align-items: flex-end;
       gap: 4px;
-      margin: 22px 0 28px 0;
+      margin: 20px 0 26px 0;
       font-size: 12.5px;
     }
 
@@ -70,14 +79,14 @@
     .projects-label {
       font-size: 12.5px;
       color: #333333;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .project-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
     }
 
     .new-tag {
@@ -88,19 +97,18 @@
       font-weight: 400;
     }
 
-    /* Main Content */
+    /* Main Content Stage */
     .main-stage {
-      margin-left: 310px;
-      padding: 40px 56px 96px 32px;
-      min-height: 100vh;
+      flex: 1;
+      min-width: 0;
     }
 
-    /* Stream & Figures */
+    /* Stream & Scroll-Reveal Figures */
     .stream {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 32px;
+      gap: 36px;
     }
 
     .figure-item {
@@ -108,6 +116,16 @@
       flex-direction: column;
       align-items: center;
       max-width: 100%;
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .figure-item.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .figure-item img {
@@ -127,13 +145,13 @@
       color: #888888;
       font-size: 11.5px;
       line-height: 1.5;
-      max-width: 540px;
+      max-width: 520px;
     }
 
-    /* Dedicated Project Header */
+    /* Dedicated Project & Sketch Header */
     .project-header {
-      max-width: 560px;
-      margin: 0 0 40px 48px;
+      max-width: 540px;
+      margin: 0 0 36px 0;
       text-align: left;
     }
     .project-title {
@@ -156,13 +174,35 @@
     .project-year {
       font-size: 12px;
       color: #A0A0A0;
-      margin-top: 16px;
+      margin-top: 14px;
     }
+
+    /* Interactive p5.js Sketch Stage */
+    .sketch-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+    .sketch-frame {
+      width: 100%;
+      max-width: 680px;
+      height: 74vh;
+      border: none;
+      background: #FFFFFF;
+    }
+    .sketch-open-full {
+      margin-top: 12px;
+      font-size: 11.5px;
+      color: #888888;
+      text-decoration: none;
+    }
+    .sketch-open-full:hover { color: #111111; }
 
     /* Daily Archive & Streak Matrix */
     .daily-header {
-      max-width: 720px;
-      margin: 0 auto 44px auto;
+      width: 100%;
+      margin: 0 auto 40px auto;
     }
     .streak-meta {
       display: flex;
@@ -208,7 +248,7 @@
       outline: none;
       cursor: pointer;
       padding: 0;
-      transition: transform 0.12s ease, opacity 0.12s ease;
+      transition: opacity 0.12s ease;
     }
     .streak-cell:hover { opacity: 0.75; }
     .streak-cell:focus { outline: none; }
@@ -268,44 +308,49 @@
 
     /* Mobile Responsive */
     @media (max-width: 860px) {
+      .page-shell {
+        flex-direction: column;
+        padding: 24px 20px 64px 20px;
+        gap: 24px;
+      }
       .sidebar {
         position: static;
         width: 100%;
-        height: auto;
-        padding: 28px 24px 20px 24px;
+        max-height: none;
       }
       .main-stage {
-        margin-left: 0;
-        padding: 20px 20px 64px 20px;
-      }
-      .project-header {
-        margin-left: 0;
+        width: 100%;
       }
     }
   </style>
 </head>
 <body>
 
-  <aside class="sidebar">
-    <p class="bio-p">
-      <span class="bio-name" onclick="showOverview()">Hossam Al Saidy</span> is an architect, researcher, and computational designer working across Milan and Amman.
-    </p>
-    <p class="bio-p">
-      Focused on built heritage conservation, parametric structures, and algorithmic workflows across architectural practice and academic research.
-    </p>
+  <div class="page-shell">
+    <aside class="sidebar">
+      <p class="bio-p">
+        <span class="bio-name" onclick="showOverview()">Hossam Al Saidy</span> is an architect, researcher, and computational designer working across Milan and Amman.
+      </p>
+      <p class="bio-p">
+        Focused on built heritage conservation, parametric structures, and algorithmic workflows across architectural practice and academic research.
+      </p>
 
-    <div class="social-stack">
-      <a class="nav-btn" href="https://instagram.com/grasshopper3d_ar" target="_blank" rel="noopener">// instagram</a>
-      <a class="nav-btn" href="https://www.behance.net/hossamalsaidi" target="_blank" rel="noopener">// behance</a>
-      <button class="nav-btn" id="btn-daily" onclick="showDaily()">// daily archive</button>
-      <button class="nav-btn" id="btn-overview" onclick="showOverview()" style="display:none;">// overview</button>
-    </div>
+      <div class="social-stack">
+        <a class="nav-btn" href="https://instagram.com/grasshopper3d_ar" target="_blank" rel="noopener">// instagram</a>
+        <a class="nav-btn" href="https://www.behance.net/hossamalsaidi" target="_blank" rel="noopener">// behance</a>
+        <button class="nav-btn" id="btn-daily" onclick="showDaily()">// daily archive</button>
+        <button class="nav-btn" id="btn-overview" onclick="showOverview()" style="display:none;">// overview</button>
+      </div>
 
-    <div class="projects-label">Projects:</div>
-    <ul class="project-list" id="project-nav"></ul>
-  </aside>
+      <div class="projects-label">Projects:</div>
+      <ul class="project-list" id="project-nav"></ul>
 
-  <main class="main-stage" id="main-stage"></main>
+      <div class="projects-label" style="margin-top: 22px;">p5.js:</div>
+      <ul class="project-list" id="sketch-nav"></ul>
+    </aside>
+
+    <main class="main-stage" id="main-stage"></main>
+  </div>
 
   <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
     <button class="lightbox-close" onclick="closeLightbox(event)" aria-label="Close">✕</button>
@@ -314,10 +359,10 @@
   </div>
 
   <script>
-    let portfolioData = { projects: [], daily: [] };
+    let portfolioData = { projects: [], daily: [], sketches: [] };
     let selectedDate = null;
+    let revealObserver = null;
 
-    // ColorHunt Palette: F7CFD8 (pink), F4F8D3 (cream), A6D6D6 (aqua), 8E7DBE (lavender)
     const PASTEL_PALETTE = ['#F7CFD8', '#F4F8D3', '#A6D6D6', '#8E7DBE'];
     const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -328,6 +373,27 @@
         hash |= 0;
       }
       return PASTEL_PALETTE[Math.abs(hash) % PASTEL_PALETTE.length];
+    }
+
+    function observeFigures() {
+      if (revealObserver) revealObserver.disconnect();
+      const figures = document.querySelectorAll('.figure-item');
+      if (!figures.length) return;
+
+      revealObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, {
+        root: null,
+        rootMargin: '0px 0px -60px 0px',
+        threshold: 0.08
+      });
+
+      figures.forEach(fig => revealObserver.observe(fig));
     }
 
     async function init() {
@@ -350,6 +416,9 @@
       } else if (hash.startsWith('#/project/')) {
         const id = decodeURIComponent(hash.replace('#/project/', ''));
         renderProjectView(id, false);
+      } else if (hash.startsWith('#/sketch/')) {
+        const id = decodeURIComponent(hash.replace('#/sketch/', ''));
+        renderSketchView(id, false);
       } else {
         renderOverview(false);
       }
@@ -360,7 +429,7 @@
     function renderSidebar() {
       const nav = document.getElementById('project-nav');
       nav.innerHTML = '';
-      portfolioData.projects.forEach(proj => {
+      (portfolioData.projects || []).forEach(proj => {
         const li = document.createElement('li');
         const btn = document.createElement('button');
         btn.className = 'nav-btn';
@@ -369,6 +438,19 @@
         btn.onclick = () => showProject(proj.id);
         li.appendChild(btn);
         nav.appendChild(li);
+      });
+
+      const sNav = document.getElementById('sketch-nav');
+      sNav.innerHTML = '';
+      (portfolioData.sketches || []).forEach(sk => {
+        const li = document.createElement('li');
+        const btn = document.createElement('button');
+        btn.className = 'nav-btn';
+        btn.id = 'sketch-' + sk.id;
+        btn.innerHTML = `// ${escapeHtml(sk.title)}${sk.isFun ? '<span class="new-tag">fun</span>' : ''}`;
+        btn.onclick = () => showSketch(sk.id);
+        li.appendChild(btn);
+        sNav.appendChild(li);
       });
     }
 
@@ -393,7 +475,7 @@
       setActiveNav('overview');
       const stage = document.getElementById('main-stage');
       const allImages = [];
-      portfolioData.projects.forEach(p => {
+      (portfolioData.projects || []).forEach(p => {
         (p.images || []).forEach(img => allImages.push(img));
       });
 
@@ -403,6 +485,7 @@
       }
 
       stage.innerHTML = `<div class="stream">${allImages.map(renderFigure).join('')}</div>`;
+      observeFigures();
       if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -416,7 +499,7 @@
     }
 
     function renderProjectView(projectId, scroll = true) {
-      const proj = portfolioData.projects.find(p => p.id === projectId);
+      const proj = (portfolioData.projects || []).find(p => p.id === projectId);
       if (!proj) {
         renderOverview(scroll);
         return;
@@ -436,6 +519,41 @@
           ${proj.year ? `<div class="project-year">${escapeHtml(proj.year)}</div>` : ''}
         </header>
         ${imagesHtml}
+      `;
+      observeFigures();
+      if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showSketch(sketchId) {
+      const targetHash = '#/sketch/' + encodeURIComponent(sketchId);
+      if (window.location.hash !== targetHash) {
+        window.location.hash = targetHash;
+      } else {
+        renderSketchView(sketchId, true);
+      }
+    }
+
+    function renderSketchView(sketchId, scroll = true) {
+      const sk = (portfolioData.sketches || []).find(s => s.id === sketchId);
+      if (!sk) {
+        renderOverview(scroll);
+        return;
+      }
+      setActiveNav('sketch-' + sk.id);
+
+      const stage = document.getElementById('main-stage');
+      const safeUrl = escapeHtml(sk.url);
+      stage.innerHTML = `
+        <header class="project-header">
+          <div class="project-title">// ${escapeHtml(sk.title)}</div>
+          ${sk.subtitle ? `<div class="project-subtitle">${escapeHtml(sk.subtitle)}</div>` : ''}
+          ${sk.description ? `<div class="project-desc">${escapeHtml(sk.description)}</div>` : ''}
+          ${sk.year ? `<div class="project-year">${escapeHtml(sk.year)}</div>` : ''}
+        </header>
+        <div class="sketch-stage">
+          <iframe class="sketch-frame" src="${safeUrl}" title="${escapeHtml(sk.title)}"></iframe>
+          <a class="sketch-open-full" href="${safeUrl}" target="_blank" rel="noopener">// open fullscreen ↗</a>
+        </div>
       `;
       if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -464,7 +582,6 @@
         else if (i > 0) break;
       }
 
-      // Align start to Sunday 52 weeks ago so rows follow Sun..Sat cleanly
       const startDate = new Date(today);
       startDate.setDate(today.getDate() - 363 - today.getDay());
 
@@ -517,6 +634,7 @@
         </section>
         ${streamHtml}
       `;
+      observeFigures();
       if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
