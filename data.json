@@ -2,12 +2,25 @@
   "projects": [
     {
       "id": "01-al-ain-palace",
-      "title": "01-al-ain-palace",
-      "subtitle": "",
-      "description": "",
-      "year": "",
-      "isNew": false,
-      "images": []
+      "title": "Al Ain Palace Museum",
+      "subtitle": "Conservation & Adaptive Reuse",
+      "description": "Structural stabilization, earthen masonry diagnostics, and adaptive reuse intervention guidelines for historic courtyard architecture.",
+      "year": "2026",
+      "isNew": true,
+      "images": [
+        {
+          "src": "projects/01-al-ain-palace/01.jpg",
+          "quote": "Load-bearing coral stone and gypsum plaster arcade."
+        },
+        {
+          "src": "projects/01-al-ain-palace/02.jpg",
+          "quote": ""
+        },
+        {
+          "src": "projects/01-al-ain-palace/03.jpg",
+          "quote": ""
+        }
+      ]
     },
     {
       "id": "02-aquavela",
@@ -19,5 +32,11 @@
       "images": []
     }
   ],
-  "daily": []
+  "daily": [
+    {
+      "date": "2026-12-07",
+      "src": "daily/2026-12-07/03.jpg",
+      "quote": "Test Test"
+    }
+  ]
 }
