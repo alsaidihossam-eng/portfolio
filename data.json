@@ -38,5 +38,23 @@
       "src": "daily/2026-12-07/03.jpg",
       "quote": "William Henry Bartlett, Cafés in Damascus: A Branch of the Barrada Flowing Between, 1836"
     }
+  ],
+  "sketches": [
+    {
+      "id": "01-snake",
+      "title": "Retro Snake",
+      "subtitle": "p5.js & Firebase Leaderboard",
+      "description": "Built from scratch in JavaScript and p5.js with custom pixel-art assets, animations, and a global leaderboard.",
+      "year": "2026",
+      "url": "sketches/01-snake/index.html"
+    },
+    {
+      "id": "02-luckyyou",
+      "title": "Retro Snake",
+      "subtitle": "p5.js & Firebase Leaderboard",
+      "description": "Built from scratch in JavaScript and p5.js with custom pixel-art assets, animations, and a global leaderboard.",
+      "year": "2026",
+      "url": "sketches/02-luckyyou/index.html"
+    }
   ]
 }
