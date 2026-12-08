@@ -2,7 +2,7 @@
   "projects": [
     {
       "id": "01-abudhabi-modern-heritage-study",
-      "title": "Abu Dhabi's Modern Heritage Typomorphological Study: Intervention Guidelines & Manual",
+      "title": "Abu Dhabi's Modern Heritage Typomorphological Study: Guidelines & Manual",
       "subtitle": "Architectural Research and Development of the Intervention Guidelines",
       "description": "The Modern Heritage of Abu Dhabi refers to cultural significant examples of architecture and urbanism that narrate the significant historical, social, cultural, and economic changes that took place in the Emirate since the late 1960s. The objective of the study was to undertake a technical review of Abu Dhabi's Modern and Urban Heritage and to develop innovative tools to highlight the various types and themes, to provide prescriptive guidance on how to preserve and manage these assets and to promote the 'culture of conservation' in the city of Abu Dhabi.",
       "year": "2021-2024",
@@ -55,15 +55,6 @@
       ]
     },
     {
-      "id": "02-aquavela",
-      "title": "02-aquavela",
-      "subtitle": "",
-      "description": "",
-      "year": "",
-      "isNew": false,
-      "images": []
-    },
-    {
       "id": "02-sir-bani-yas-island-church",
       "title": "Sir Bani Yas Island New Church",
       "subtitle": "Architectural Design",
@@ -90,23 +81,41 @@
       ]
     },
     {
-      "id": "03-al-ain-palace",
-      "title": "Al Ain Palace Museum",
-      "subtitle": "Conservation & Adaptive Reuse",
-      "description": "Structural stabilization, earthen masonry diagnostics, and adaptive reuse intervention guidelines for historic courtyard architecture.",
-      "year": "2026",
+      "id": "03-the-hidden-room",
+      "title": "The Hidden Room",
+      "subtitle": "Interior Design",
+      "description": "",
+      "year": "2023-2025",
       "isNew": true,
       "images": [
         {
-          "src": "projects/03-al-ain-palace/01.jpg",
-          "quote": "Load-bearing coral stone and gypsum plaster arcade."
-        },
-        {
-          "src": "projects/03-al-ain-palace/02.jpg",
+          "src": "projects/03-the-hidden-room/01.jpg",
           "quote": ""
         },
         {
-          "src": "projects/03-al-ain-palace/03.jpg",
+          "src": "projects/03-the-hidden-room/02.jpg",
+          "quote": ""
+        },
+        {
+          "src": "projects/03-the-hidden-room/03.jpg",
+          "quote": ""
+        }
+      ]
+    },
+    {
+      "id": "04-the-magician-chair",
+      "title": "The Magician Chair",
+      "subtitle": "Interior Design",
+      "description": "",
+      "year": "2023",
+      "isNew": false,
+      "images": [
+        {
+          "src": "projects/04-the-magician-chair/01.jpg",
+          "quote": ""
+        },
+        {
+          "src": "projects/04-the-magician-chair/02.jpg",
           "quote": ""
         }
       ]
